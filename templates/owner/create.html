@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<div class="card auth" style="max-width:640px">
+<h2>{% if first %}أهلاً بيك! سجّل نشاطك 🏪{% else %}إضافة نشاط جديد{% endif %}</h2>
+<p class="muted" style="text-align:center;margin-bottom:16px">اختار نوع النشاط واملأ بياناته — تقدر تعدّلها بعدين. النشاط بيظهر للعملاء بعد اعتماد الإدارة.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">تسجيل النشاط</button></form>
+{% if not first %}<p style="text-align:center;margin-top:12px"><a class="muted" href="{% url 'owner_dashboard' %}">← رجوع</a></p>{% endif %}</div>
+{% endblock %}

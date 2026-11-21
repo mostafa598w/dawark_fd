@@ -1,0 +1,4 @@
+<a class="biz" href="{% url 'business_detail' b.pk %}"><div class="biz-ico">{{ b.category.icon|default:"🏪" }}</div>
+<div><h3>{{ b.name }}</h3><p class="muted" style="margin:0">{{ b.category.name }} · {{ b.address|default:b.city }}</p>
+<div class="meta"><span class="rate">{% if b.rating %}★ {{ b.rating|floatformat:1 }}{% else %}جديد{% endif %}</span>
+<span class="pill {% if b.waiting == 0 %}ok{% endif %}">{% if b.waiting == 0 %}مفيش انتظار{% else %}{{ b.waiting }} في الانتظار{% endif %}</span></div></div></a>

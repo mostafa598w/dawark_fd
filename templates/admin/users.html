@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-head"><h1>المستخدمين</h1></div>{% include "partials/admin_nav.html" %}
+<div class="card table-wrap"><table><tr><th>المستخدم</th><th>الاسم</th><th>الدور</th><th>الحالة</th><th></th></tr>
+{% for u in items %}<tr><td>{{ u.username }}</td><td>{{ u.first_name }}</td><td>{{ u.primary_role }}</td><td>{% if u.is_active %}<span class="badge st-APPROVED">نشط</span>{% else %}<span class="badge st-SUSPENDED">موقوف</span>{% endif %}</td>
+<td>{% if not u.is_superuser and u != user %}<form class="inline" method="post" action="{% url 'admin_user_toggle' u.pk %}">{% csrf_token %}<button class="btn sm {% if u.is_active %}danger{% else %}alt{% endif %}">{% if u.is_active %}إيقاف{% else %}تفعيل{% endif %}</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
+{% endblock %}

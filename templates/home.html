@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><h1>احجز دورك من بيتك ⏱</h1><p>من غير وقوف في الطابور — اعرف دورك ووقتك المتوقع</p>
+<form class="searchbox" action="{% url 'search' %}"><input name="q" placeholder="عيادة، حلاق، بنك…"><button class="btn">بحث</button></form></section>
+<div class="chips">{% for c in categories %}<a class="chip" href="{% url 'search' %}?cat={{ c.pk }}">{{ c.icon }} {{ c.name }}<small>{{ c.n }}</small></a>{% endfor %}</div>
+<h2 class="sec">⭐ الأعلى تقييمًا</h2>
+<div class="grid">{% for b in featured %}{% include "partials/biz_card.html" %}{% empty %}<p class="muted">لا توجد أنشطة بعد.</p>{% endfor %}</div>
+<h2 class="sec">إزاي تحجز؟</h2>
+<div class="steps"><div class="card step"><b>1</b>اختار الخدمة</div><div class="card step"><b>2</b>خد رقم دورك</div><div class="card step"><b>3</b>اتحرك لما ننبهك</div></div>
+{% endblock %}

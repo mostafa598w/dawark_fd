@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-head"><h1>الفئات</h1></div>{% include "partials/admin_nav.html" %}
+<form method="post" class="card row">{% csrf_token %}<input name="icon" placeholder="🏷️" style="width:80px;margin:0"><input name="name" placeholder="اسم الفئة الجديدة" required style="flex:1;margin:0"><button class="btn sm">إضافة</button></form>
+<div class="card">{% for c in items %}<div class="svc"><div>{{ c.icon }} <b>{{ c.name }}</b> <small class="muted">{{ c.n }} نشاط</small>{% if not c.is_active %} <span class="badge st-CANCELLED">موقوفة</span>{% endif %}</div>
+<form class="inline" method="post" action="{% url 'admin_category_toggle' c.pk %}">{% csrf_token %}<button class="btn sm alt">{% if c.is_active %}إيقاف{% else %}تفعيل{% endif %}</button></form></div>{% endfor %}</div>
+{% endblock %}

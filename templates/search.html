@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<form class="card" style="display:flex;gap:10px;flex-wrap:wrap">
+<input name="q" value="{{ q }}" placeholder="ابحث عن خدمة أو نشاط…" style="flex:2;min-width:180px;margin:0">
+<select name="cat" style="flex:1;min-width:140px;margin:0"><option value="">كل الفئات</option>{% for c in categories %}<option value="{{ c.pk }}" {% if cat == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
+<button class="btn sm">بحث</button></form>
+<p class="muted">{{ results|length }} نتيجة</p>
+<div class="grid">{% for b in results %}{% include "partials/biz_card.html" %}{% endfor %}</div>
+{% if not results %}<div class="card empty"><div class="big">🔎</div><p>مفيش نتائج مطابقة، جرّب كلمة تانية</p></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load dawrak %}{% block content %}
+<div class="page-head"><h1>أهلاً {{ user.first_name|default:user.username }} 👋</h1><p class="muted">كل أدوارك وحجوزاتك في مكان واحد</p></div>
+{% for n in notes %}<p class="msg">🔔 <b>{{ n.title }}</b> {{ n.body }}</p>{% endfor %}
+<h2 class="sec">دوري الآن</h2>
+{% for t in active %}<article class="card ticket"><div class="ticket-num"><small>رقمك</small><b>{{ t.number }}</b></div>
+<div class="ticket-info"><h3>{{ t.session.business.name }}</h3><p class="muted" style="margin:0">{{ t.booking.service.name }}</p>
+<span class="badge st-{{ t.status }}">{{ t.status|ar_status }}</span>
+<div class="kv"><div><b>{{ t.ahead }}</b><span>قدّامك</span></div><div><b>~{{ t.wait }}</b><span>دقيقة تقريبًا</span></div></div>
+<div class="progress"><i style="width:{{ t.progress }}%"></i></div>
+{% if t.move_now %}<p class="movenow">🚶 وقت التحرك! دورك قرب، ابدأ الطريق للمكان.</p>{% endif %}
+<div class="row"><a class="btn sm" href="{% url 'booking_detail' t.booking_id %}">فتح التذكرة</a></div></div></article>
+{% empty %}<div class="card empty"><div class="big">🎟️</div><p>مفيش أدوار حالية</p><a class="btn" href="{% url 'search' %}">ابحث واحجز دورك</a></div>{% endfor %}
+{% if upcoming %}<h2 class="sec">مواعيدي القادمة</h2>{% for b in upcoming %}<a class="card biz" href="{% url 'booking_detail' b.pk %}"><div class="biz-ico">📅</div><div><h3>{{ b.business.name }}</h3><p class="muted" style="margin:0">{{ b.service.name }} · {{ b.scheduled_for|date:"j F — H:i" }}</p></div></a>{% endfor %}{% endif %}
+<h2 class="sec">سجل الحجوزات</h2><div class="card table-wrap"><table><tr><th>النشاط</th><th>الخدمة</th><th>الحالة</th><th></th></tr>
+{% for b in history %}<tr><td>{{ b.business.name }}</td><td>{{ b.service.name }}</td><td><span class="badge st-{{ b.status }}">{{ b.status|ar_status }}</span></td>
+<td>{% if b.status == "COMPLETED" and not b.review %}<a href="{% url 'booking_detail' b.pk %}" style="color:var(--p);font-weight:700">قيّم ⭐</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="4" class="empty-line">لا يوجد سجل بعد</td></tr>{% endfor %}</table></div>
+{% endblock %}

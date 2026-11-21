@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<a class="muted" href="{% url 'owner_dashboard' %}">← لوحة النشاط</a><div class="page-head" style="margin-top:8px"><h1>إدارة: {{ b.name }}</h1></div>
+<div class="two-col"><form method="post" class="card">{% csrf_token %}<input type="hidden" name="form" value="settings"><h2>بيانات النشاط ومواعيد العمل</h2>{{ sf.as_p }}<button class="btn">حفظ</button></form>
+<div><div class="card"><h2>الخدمات</h2>{% for s in services %}<div class="svc"><div><b>{{ s.name }}</b> <small class="muted">{{ s.duration_min }} د{% if s.price %} · {{ s.price|floatformat:"-2" }} ج{% endif %}</small>{% if not s.is_active %} <span class="badge st-CANCELLED">موقوفة</span>{% endif %}</div>
+<div class="row" style="margin:0"><form class="inline" method="post" action="{% url 'service_toggle' s.pk %}">{% csrf_token %}<button class="btn sm alt">{% if s.is_active %}إيقاف{% else %}تفعيل{% endif %}</button></form>
+<form class="inline" method="post" action="{% url 'service_delete' s.pk %}" onsubmit="return confirm('حذف الخدمة؟')">{% csrf_token %}<button class="btn sm danger">حذف</button></form></div></div>{% empty %}<p class="empty-line">لا توجد خدمات</p>{% endfor %}
+<form method="post" style="margin-top:14px">{% csrf_token %}<input type="hidden" name="form" value="service"><h3>إضافة خدمة</h3>{{ svf.as_p }}<button class="btn">إضافة</button></form></div>
+<div class="card"><h2>الموظفين</h2>{% for s in staff %}<div class="svc"><div><b>{{ s.name }}</b> <small class="muted">{{ s.job_title }}</small></div>
+<form class="inline" method="post" action="{% url 'staff_delete' s.pk %}">{% csrf_token %}<button class="btn sm danger">حذف</button></form></div>{% empty %}<p class="empty-line">لا يوجد موظفين</p>{% endfor %}
+<form method="post" style="margin-top:14px">{% csrf_token %}<input type="hidden" name="form" value="staff"><h3>إضافة موظف</h3>{{ stf.as_p }}<button class="btn">إضافة</button></form></div></div></div>
+{% endblock %}

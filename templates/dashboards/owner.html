@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load dawrak %}{% block content %}
+<div class="page-head"><h1>لوحة النشاط 🏪</h1><p class="muted">إدارة طابور اليوم — بتتحدث تلقائيًا</p></div>
+<div class="row"><a class="btn sm alt" href="{% url 'create_business' %}">➕ إضافة نشاط جديد</a></div>
+<div id="queues">
+{% for r in rows %}<h2 class="sec">{{ r.b.category.icon }} {{ r.b.name }} <span class="badge st-{{ r.b.status }}">{{ r.b.status|ar_status }}</span></h2>
+{% if r.b.status == "PENDING" %}<p class="msg">⏳ نشاطك قيد المراجعة، هيظهر للعملاء بعد اعتماد الإدارة.</p>{% elif r.b.status == "REJECTED" or r.b.status == "SUSPENDED" %}<p class="msg error">النشاط {{ r.b.status|ar_status }} — تواصل مع الإدارة.</p>{% endif %}
+<div class="row">
+<form class="inline" method="post" action="{% url 'queue_action' r.b.pk 'call-next' %}">{% csrf_token %}<button class="btn sm">📣 نادِ التالي</button></form>
+<form class="inline" method="post" action="{% url 'queue_action' r.b.pk 'add-demo' %}">{% csrf_token %}<button class="btn sm alt">➕ عميل تجريبي</button></form>
+<a class="btn sm alt" href="{% url 'manage_business' r.b.pk %}">⚙️ إدارة النشاط</a><a class="btn sm alt" href="{% url 'owner_bookings' r.b.pk %}">📋 الحجوزات</a></div>
+<div class="stats"><div class="stat"><b>{{ r.waiting }}</b><span>في الانتظار</span></div><div class="stat"><b>{{ r.done }}</b><span>اتخدموا اليوم</span></div>
+<div class="stat"><b>{{ r.total }}</b><span>تذاكر اليوم</span></div><div class="stat"><b>{{ r.all_done }}</b><span>إجمالي المكتمل</span></div>
+<div class="stat"><b>{% if r.rating %}{{ r.rating|floatformat:1 }}{% else %}—{% endif %}</b><span>التقييم</span></div></div>
+<div class="card table-wrap"><table><tr><th>#</th><th>العميل</th><th>الخدمة</th><th>الحالة</th><th>إجراء</th></tr>
+{% for t in r.queue %}<tr><td><b>{{ t.number }}</b></td><td>{{ t.booking.customer.first_name|default:t.booking.customer.username }}</td><td>{{ t.booking.service.name }}</td>
+<td><span class="badge st-{{ t.status }}">{{ t.status|ar_status }}</span></td><td><div class="row" style="margin:0">
+{% if t.status == "CALLED" %}<form class="inline" method="post" action="{% url 'ticket_action' t.pk 'start' %}">{% csrf_token %}<button class="btn sm alt">بدأ الخدمة</button></form>{% endif %}
+{% if t.status == "CALLED" or t.status == "IN_SERVICE" %}<form class="inline" method="post" action="{% url 'ticket_action' t.pk 'complete' %}">{% csrf_token %}<button class="btn sm">✔ أنهِ</button></form>{% endif %}
+{% if t.status == "CALLED" or t.status == "WAITING" %}<form class="inline" method="post" action="{% url 'ticket_action' t.pk 'no_show' %}">{% csrf_token %}<button class="btn sm danger">غائب</button></form>{% endif %}</div></td></tr>
+{% empty %}<tr><td colspan="5" class="empty-line">الطابور فاضي دلوقتي 🎉</td></tr>{% endfor %}</table></div>
+{% empty %}<div class="card empty"><div class="big">🏪</div><p>لا يوجد نشاط مسجل بعد.</p><a class="btn" href="{% url 'create_business' %}">سجّل نشاطك</a></div>{% endfor %}
+</div>
+<script>setInterval(async()=>{try{const h=await(await fetch(location.href,{cache:"no-store"})).text();
+const d=new DOMParser().parseFromString(h,"text/html").getElementById("queues");if(d)document.getElementById("queues").innerHTML=d.innerHTML}catch(e){}},8000)</script>
+{% endblock %}
