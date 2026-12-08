@@ -3,10 +3,13 @@
 Multi-service booking and queue management platform (Django + SQL Server).
 
 ## System design
-1. ![Context diagram](docs/images/01-context-diagram.svg)
-2. ![DFD level 1](docs/images/02-dfd-level-1.svg)
-3. ![Use case diagram](docs/images/03-use-case-diagram.svg)
-4. ![Class diagram core](docs/images/04-class-diagram-core.svg)
-5. ![Class diagram booking and queue](docs/images/05-class-diagram-booking-queue.svg)
+Full set of diagrams: [docs/diagrams.md](docs/diagrams.md)
+
+1. Context diagram
+2. DFD level 1
+3. Use case diagram (include / extend)
+4. Class diagrams (core, booking and queue)
+5. Sequence diagrams (book and track, call and complete)
+6. Collaboration diagrams (book, call next)
 
 PNG versions for reports and slides are in `docs/images/`.

@@ -1,4 +1,6 @@
 # Dawrak - System diagrams
+> Simplified editable versions. The final diagrams are the images in `images/`.
+
 
 ## 1. Context diagram
 
